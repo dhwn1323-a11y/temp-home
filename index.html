@@ -1,10 +1,107 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Portfolio</title>
+    <meta name="description" content="Personal portfolio showcasing projects and contact information">
+    <style>
+      :root{--bg:#0f1724;--card:#111827;--accent:#06b6d4;--text:#e6eef6}
+      *{box-sizing:border-box}
+      body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(180deg,#071021 0%,#0b1220 100%);color:var(--text);line-height:1.5}
+      .container{max-width:980px;margin:0 auto;padding:24px}
+      header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+      nav a{color:var(--text);text-decoration:none;margin-left:18px;font-weight:600}
+      .hero{display:grid;grid-template-columns:1fr;gap:18px;padding:40px 0}
+      .hero h1{margin:0;font-size:clamp(28px,4vw,44px)}
+      .hero p{margin:0;color:#bcd1dc}
+      .card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:10px}
+      .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+      .project-title{font-weight:700;margin:0 0 8px 0}
+      footer{padding:28px 0;color:#94a3b8}
+      form label{display:block;margin:8px 0 6px 0;font-size:14px}
+      input,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
+      .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:#012;cursor:pointer;border:none;font-weight:700}
+      @media(min-width:720px){.hero{grid-template-columns:1fr 320px;align-items:center}}
+    </style>
   </head>
   <body>
-    <h1>This is the title.
-    </h1>
-    <p>This is a paragragh</p>
+    <div class="container">
+      <header>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:8px;background:var(--accent)"></div>
+          <div>
+            <strong>Firstname Lastname</strong>
+            <div style="font-size:13px;color:#94a3b8">Frontend Developer</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <h1>Hi — I'm Firstname. I build delightful web experiences.</h1>
+            <p>I'm a developer focused on clean, accessible interfaces and thoughtful UX. I build products used by real people.</p>
+            <p style="margin-top:18px"><a class="btn" href="#contact">Get in touch</a></p>
+          </div>
+          <aside class="card">
+            <h3 style="margin-top:0">Quick facts</h3>
+            <ul style="margin:8px 0 0;padding-left:18px;color:#bcd1dc">
+              <li>Location: Your City</li>
+              <li>Tech: HTML, CSS, JavaScript</li>
+              <li>Open to freelance & collaboration</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section id="about" class="card" style="margin-top:18px">
+          <h2 style="margin-top:0">About</h2>
+          <p style="color:#bcd1dc;margin:0">Short bio — passion for front-end engineering, performance, and accessibility. I enjoy turning concepts into polished products and learning new tools along the way.</p>
+        </section>
+
+        <section id="projects">
+          <h2 style="margin:20px 0 8px 0">Projects</h2>
+          <div class="projects">
+            <article class="card">
+              <h3 class="project-title">Project One</h3>
+              <p style="margin:0;color:#bcd1dc">A short description of the project, the problem it solves, and the tech used.</p>
+            </article>
+            <article class="card">
+              <h3 class="project-title">Project Two</h3>
+              <p style="margin:0;color:#bcd1dc">A short description of the project, with a link or demo reference.</p>
+            </article>
+            <article class="card">
+              <h3 class="project-title">Project Three</h3>
+              <p style="margin:0;color:#bcd1dc">Another project highlight with tech stack and short outcome.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" class="card" style="margin-top:18px">
+          <h2 style="margin-top:0">Contact</h2>
+          <form action="#" method="post" onsubmit="alert('This form is a demo.');return false;">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Say hi"></textarea>
+            <div style="margin-top:12px"><button class="btn" type="submit">Send</button></div>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>© 2026 Firstname Lastname</div>
+          <div style="color:#94a3b8">Built with plain HTML & CSS</div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
